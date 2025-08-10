@@ -1,0 +1,290 @@
+.container {
+  margin-top: 100px;
+}
+
+.card {
+  position: relative;
+  border: none;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  border: 1px;
+  border-style: solid;
+  border-color: #000000;
+  top: -5px;
+  left: -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
+  border-radius: 10px;
+  animation: glowing 2s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes glowing {
+  0% {
+    border-color: rgb(88, 88, 88);
+
+  }
+
+  50% {
+    border-color: rgb(255, 253, 253);
+    box-shadow: 0 20px 20px rgb(5, 5, 5, 1);
+  }
+
+  100% {
+    border-color: rgb(8, 8, 8);
+  }
+}
+
+#password,
+#username {
+  height: 50px;
+  font-family: monospace;
+  font-size: large;
+  font-weight: bold;
+}
+
+.form-control:focus {
+  border-color: #000000;
+  border: 1px;
+  box-shadow: none;
+  border-style: solid;
+}
+
+.card-title {
+  color: #555;
+  font-weight: bold;
+  font-size: 80px;
+  font-family: monospace;
+  font-variant-caps: all-petite-caps;
+  letter-spacing: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-control {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  font-size: 16px;
+}
+
+.btn-primary {
+  background-color: transparent;
+  border-color: #000000;
+  border-radius: 20px;
+  color: #070707;
+  box-shadow: inset 0 0 0 0 #070707;
+  font-size: 20px;
+  font-family: monospace;
+  padding: 10px 20px;
+  font-weight: bolder;
+  width: 150px;
+  transition: all 0.5s ease-in-out;
+}
+
+.btn-primary:hover {
+  background-color: #0f0f0f;
+  border-color: #171718;
+  box-shadow: inset 0 0 150px 50px #080808;
+  color: #fff;
+}
+
+.btn-primary:focus {
+  box-shadow: none;
+}
+
+.form-check-label {
+  display: inline-block;
+  cursor: pointer;
+  padding: 5px 10px;
+  background-color: #cccbcb;
+  border: black;
+  border-radius: 10px;
+  margin-right: 5px;
+  text-align: center;
+  height: max-content;
+
+  color: #333;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-check-label:hover {
+  background-color: #696868;
+  color: white;
+}
+
+.form-check-input:checked+.form-check-label {
+  background-color: #0c0c0c;
+  color: #ffffff;
+}
+
+.form-check-input:checked+.form-check-label:hover {
+  background-color: #252525;
+}
+
+.form-check-input {
+  display: none;
+}
+
+#role {
+  font-family: monospace;
+  font-weight: lighter;
+  letter-spacing: 2px;
+}
+
+
+
+.container {
+  margin-top: 100px;
+}
+
+.card {
+  position: relative;
+  border: none;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  border: 1px;
+  border-style: solid;
+  border-color: #000000;
+  top: -5px;
+  left: -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
+  border-radius: 10px;
+  animation: glowing 2s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes glowing {
+  0% {
+    border-color: rgb(88, 88, 88);
+
+  }
+
+  50% {
+    border-color: rgb(255, 253, 253);
+    box-shadow: 0 20px 20px rgb(5, 5, 5, 1);
+  }
+
+  100% {
+    border-color: rgb(8, 8, 8);
+  }
+}
+
+#password,
+#username {
+  height: 50px;
+  font-family: monospace;
+  font-size: large;
+  font-weight: bold;
+}
+
+.form-control:focus {
+  border-color: #000000;
+  border: 1px;
+  box-shadow: none;
+  border-style: solid;
+}
+
+.card-title {
+  color: #555;
+  font-weight: bold;
+  font-size: 80px;
+  font-family: monospace;
+  font-variant-caps: all-petite-caps;
+  letter-spacing: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-control {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  font-size: 16px;
+}
+
+
+.btn-primary {
+  background-color: transparent;
+  border-color: #000000;
+  border-radius: 20px;
+  color: #070707;
+  box-shadow: inset 0 0 0 0 #070707;
+  font-size: 20px;
+  font-family: monospace;
+  padding: 10px 20px;
+  font-weight: bolder;
+  width: 150px;
+  transition: all 0.5s ease-in-out;
+}
+
+.btn-primary:hover {
+  background-color: #0f0f0f;
+  border-color: #171718;
+  box-shadow: inset 0 0 150px 50px #080808;
+  color: #fff;
+}
+
+.btn-primary:focus {
+  box-shadow: none;
+}
+
+.form-check-label {
+  display: inline-block;
+  cursor: pointer;
+  padding: 5px 10px;
+  background-color: #cccbcb;
+  border: black;
+  border-radius: 10px;
+  margin-right: 5px;
+  text-align: center;
+  height: max-content;
+
+  color: #333;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-check-label:hover {
+  background-color: #696868;
+  color: white;
+}
+
+.form-check-input:checked+.form-check-label {
+  background-color: #0c0c0c;
+  color: white
+}
+
+.form-check-input:checked+.form-check-label:hover {
+  background-color: #4d4d4d;
+  color: white;
+}
+
+.form-check-input {
+  display: none;
+}
+
+.remember-me {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.forgot-password {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.forgot-password a {
+  color: #333;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.forgot-password a:hover {
+  color: #000;
+}

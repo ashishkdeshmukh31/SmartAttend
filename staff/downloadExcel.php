@@ -1,0 +1,121 @@
+<?php
+session_start();
+if (empty($_SESSION['uId'])) {
+    header("Location:../index.php");
+    exit;
+}
+
+//require('fpdf185/fpdf.php');
+include('../connect.php');
+
+$uId = $_SESSION['uId'];
+
+
+function generatePivotQuery($startDate, $endDate, $lectureCount)
+{
+    $dates = generateDateRange($startDate, $endDate);
+    $query = '';
+    foreach ($dates as $date) {
+        $query .= "GROUP_CONCAT(IF(DATE_FORMAT(a.timestamp, '%d/%m/%y') = '$date', a.status, NULL)) AS '$date',";
+    }
+    $query .= "SUM(CASE WHEN a.status = 'P' THEN 1 ELSE 0 END) AS attendance_count, FORMAT(SUM(CASE WHEN a.status = 'P' THEN 1 ELSE 0 END)/$lectureCount*100, 2) AS attendance_percentage";
+    return rtrim($query, ',');
+}
+
+function generateDateRange($startDate, $endDate)
+{
+    $dates = array();
+    $currentDate = strtotime($startDate);
+    $endDate = strtotime($endDate);
+    while ($currentDate <= $endDate) {
+        $date = date('d/m/y', $currentDate);
+        $dates[] = $date;
+        $currentDate = strtotime('+1 day', $currentDate);
+    }
+    return $dates;
+}
+
+// Check if form is submitted
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    $subId = $_GET['subject'];
+
+    // Get subject name
+    $sql = "SELECT subName FROM subjects WHERE subId=$subId";
+    $result = $conn->query($sql);
+    $subNm = $result->fetch_assoc()['subName'];
+
+    // Get start and end date from form
+    $startDate = $_GET['startDate'];
+    $endDate = $_GET['endDate'];
+    $type = $_GET['type'];
+    $batch = $_GET['batch'];
+
+    $sql_lecture_count = "  SELECT COUNT(DISTINCT timestamp) AS lecture_count FROM attendance WHERE subId = $subId AND type = '$type' AND batch = $batch AND DATE(timestamp) BETWEEN '$startDate' AND '$endDate'";
+    $lecture_count_result = $conn->query($sql_lecture_count);
+    $lectureCount = $lecture_count_result->fetch_assoc()['lecture_count'];
+
+
+    // Query to get attendance records for each student between two dates
+    $sql = "SELECT s.enNo, s.rollNo, s.sNm,
+          " . generatePivotQuery($startDate, $endDate, $lectureCount) . ",
+          (SELECT COUNT(DISTINCT DATE(timestamp)) AS lecture_count FROM attendance WHERE subId = $subId AND type='PR' AND enNo IN (SELECT enNo FROM student WHERE batch = $batch)) AS lecture_count
+          FROM student AS s
+          LEFT JOIN attendance AS a ON s.enNo = a.enNo 
+                     AND DATE(a.timestamp) BETWEEN '$startDate' AND '$endDate'
+                     AND a.type = '$type'
+          WHERE s.sem = (SELECT sem FROM subjects WHERE subId=$subId) AND a.subId=$subId";
+
+    if ($batch != 0) {
+        $sql .= " AND s.batch = $batch";
+    }
+    $sql .= " GROUP BY s.enNo, s.sNm";
+
+    // Execute query and get results
+    $result = $conn->query($sql);
+
+
+    $data = '<table border="1px"">
+  <thead>
+    <tr>
+      <th>Subject</th>
+      <th>Date Range</th>
+      <th>Type</th>
+      <th>Batch</th>
+      <th>Lecture Count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>' . $subNm . '</td>
+      <td>' . $startDate . '-' . $endDate . '</td>
+      <td>' . $type . '</td>
+      <td>' . $batch . '</td>
+      <td>' . $lectureCount . '</td>
+    </tr>
+  </tbody>
+</table>';
+
+    $data .= '<table border="1px"">
+  <thead>
+    <tr>
+      <th>En No</th>
+      <th>Roll No</th>
+      <th>Name</th>';
+    foreach (generateDateRange($startDate, $endDate) as $date) {
+        $data .= "<th>" . $date . "</th>";
+    }
+    $data .= '<th>Count</th><th>Per</th></tr></thead><tbody>';
+    while ($row = $result->fetch_assoc()) {
+        $data .= '<tr><td>' . $row["enNo"] . '</td><td>' . $row["rollNo"] . '</td><td>' . $row["sNm"] . '</td>';
+        foreach (generateDateRange($startDate, $endDate) as $date) {
+            $data .= '<td>' . $row[$date] . '</td>';
+        }
+        $data .= '<td>' . $row["attendance_count"] . '</td><td>' . $row["attendance_percentage"] . '%</td></tr>';
+    }
+    $data .= '</tbody></table>';
+
+    header("Content-Type: application/vnd.ms-excel");
+    header("Content-Disposition: attachment; filename=".$subNm."-".$type."-".$batch.".xls");
+    echo $data;
+    
+}
