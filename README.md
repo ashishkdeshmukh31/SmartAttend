@@ -24,7 +24,7 @@ This project is a web-based Attendance Management System designed for educationa
    ```
 2. Set up a local web server (e.g., XAMPP, WAMP) and place the project folder in the server's root directory.
 3. Import or create the required database and configure `connect.php` with your database credentials.
-4. Access the application via your browser at `http://localhost/AttendanceFinal`.
+4. Access the application.
 
 ## Requirements
 - PHP 7.x or higher
